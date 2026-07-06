@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { FileText, Download, BadgeCheck, Award, ExternalLink, Mic } from 'lucide-react';
 import PageLayout from '@/components/layouts/PageLayout';
+import { getAssetUrl } from '@/lib/utils';
 
 const journalCertificates = [
   {
@@ -168,7 +169,7 @@ function CertificateCard({ cert, index }: { cert: (typeof journalCertificates)[0
         <div className="flex items-center justify-between pt-3 border-t border-border/30">
           <span className="text-xs text-muted-foreground">Published: {cert.date}</span>
           <motion.a
-            href={cert.pdf}
+            href={getAssetUrl(cert.pdf)}
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.05 }}
@@ -251,7 +252,7 @@ const CertificatesPage: React.FC = () => {
                 <span className="text-xs text-muted-foreground">{cert.date}</span>
                 {'image' in cert && cert.image ? (
                   <motion.a
-                    href={cert.image}
+                    href={getAssetUrl(cert.image)}
                     target="_blank"
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.05 }}
@@ -263,7 +264,7 @@ const CertificatesPage: React.FC = () => {
                   </motion.a>
                 ) : (
                   <motion.a
-                    href={cert.pdf}
+                    href={getAssetUrl(cert.pdf!)}
                     target="_blank"
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.05 }}

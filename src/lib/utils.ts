@@ -5,6 +5,20 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/**
+ * Resolves a public asset path relative to the Vite base URL.
+ * This ensures assets work correctly on GitHub Pages where the site
+ * is served from a subpath like /portfolio/.
+ *
+ * Usage: getAssetUrl("/video.mp4") → "/portfolio/video.mp4" in production
+ */
+export function getAssetUrl(path: string): string {
+  const base = import.meta.env.BASE_URL;
+  // Remove leading slash from path since BASE_URL already ends with /
+  const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+  return `${base}${cleanPath}`;
+}
+
 export type Params = Partial<
   Record<keyof URLSearchParams, string | number | null | undefined>
 >;

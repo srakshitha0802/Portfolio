@@ -100,7 +100,6 @@ function RobotModel({ theme, isDancing, onClick }: { theme: typeof THEMES[0]; is
   });
 
   return (
-    // @ts-expect-error - R3F group element
     <group
       ref={groupRef}
       onClick={(e: { stopPropagation: () => void }) => {
@@ -117,9 +116,7 @@ function RobotModel({ theme, isDancing, onClick }: { theme: typeof THEMES[0]; is
       }}
       scale={hovered ? 1.15 : 1.1}
     >
-      {/* @ts-expect-error - R3F primitive element */}
       <primitive object={scene.clone()} position={[0, -0.8, 0]} />
-      {/* @ts-expect-error - R3F group element */}
     </group>
   );
 }
@@ -244,9 +241,7 @@ const InteractiveRobot: React.FC = () => {
                     camera={{ position: [0, 1, 3.5], fov: 45 }}
                     gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
                   >
-                    {/* @ts-expect-error - R3F light element */}
                     <ambientLight intensity={0.4} />
-                    {/* @ts-expect-error - R3F light element */}
                     <spotLight
                       position={[4, 4, 4]}
                       angle={0.4}
@@ -255,7 +250,6 @@ const InteractiveRobot: React.FC = () => {
                       castShadow
                       color={theme.primary}
                     />
-                    {/* @ts-expect-error - R3F light element */}
                     <spotLight
                       position={[-4, 2, -4]}
                       angle={0.5}

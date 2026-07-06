@@ -112,11 +112,8 @@ function ColoredViewerFlower() {
   if (!clonedScene) return null;
 
   return (
-    // @ts-expect-error - R3F group element
     <group ref={groupRef}>
-      {/* @ts-expect-error - R3F primitive element */}
       <primitive object={clonedScene} scale={1.2} position={[0, -0.3, 0]} />
-      {/* @ts-expect-error - R3F group element */}
     </group>
   );
 }
@@ -204,9 +201,7 @@ const ModelViewerSection: React.FC = () => {
                     camera={{ position: [0, 1.5, 4], fov: 45 }}
                     gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
                   >
-                    {/* @ts-expect-error - R3F light element */}
                     <ambientLight intensity={0.5} />
-                    {/* @ts-expect-error - R3F light element */}
                     <spotLight
                       position={[5, 5, 5]}
                       angle={0.3}
@@ -215,7 +210,6 @@ const ModelViewerSection: React.FC = () => {
                       castShadow
                       color="#E57399"
                     />
-                    {/* @ts-expect-error - R3F light element */}
                     <spotLight
                       position={[-5, 3, -5]}
                       angle={0.4}
@@ -223,7 +217,6 @@ const ModelViewerSection: React.FC = () => {
                       intensity={0.6}
                       color="#F8F4F6"
                     />
-                    {/* @ts-expect-error - R3F light element */}
                     <pointLight position={[0, -2, 2]} intensity={0.4} color="#F5A0BC" />
                     <ColoredViewerFlower />
                     <ContactShadows

@@ -172,11 +172,8 @@ function ColoredFlower({ position, rotation, scale }: ColoredFlowerProps) {
   if (!clonedScene) return null;
 
   return (
-    // @ts-expect-error - R3F group element
     <group ref={groupRef} position={position} rotation={rotation} scale={scale}>
-      {/* @ts-expect-error - R3F primitive element */}
       <primitive object={clonedScene} />
-      {/* @ts-expect-error - R3F group element */}
     </group>
   );
 }
@@ -329,23 +326,19 @@ const FloatingFlower: React.FC = () => {
                   style={{ width: '100%', height: '100%', background: 'transparent' }}
                   gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
                 >
-                  {/* @ts-expect-error - R3F light element */}
                   <ambientLight intensity={0.6} />
-                  {/* @ts-expect-error - R3F light element */}
                   <spotLight
                     position={[3, 3, 3]}
                     intensity={1.5}
                     color="#E57399"
                     penumbra={0.5}
                   />
-                  {/* @ts-expect-error - R3F light element */}
                   <spotLight
                     position={[-3, 2, -3]}
                     intensity={0.8}
                     color="#F8F4F6"
                     penumbra={0.5}
                   />
-                  {/* @ts-expect-error - R3F light element */}
                   <pointLight position={[0, -2, 2]} intensity={0.5} color="#F5A0BC" />
                   <ColoredFlower
                     position={[0, 0, 0]}

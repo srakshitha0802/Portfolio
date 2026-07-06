@@ -46,7 +46,7 @@ const Navbar: React.FC = () => {
     if (isPageNav) {
       return (
         <Link
-          to="/"
+          to={{ pathname: '/', hash: item.href }}
           className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-200"
           onClick={() => setIsMobileOpen(false)}
         >

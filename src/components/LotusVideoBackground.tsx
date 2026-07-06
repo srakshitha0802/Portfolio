@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { getAssetUrl } from '@/lib/utils';
 
 const LotusVideoBackground: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -35,7 +36,7 @@ const LotusVideoBackground: React.FC = () => {
         animate={{ opacity: 0.2 }}
         transition={{ duration: 2 }}
       >
-        <source src="/Lotus_blooming.mp4" type="video/mp4" />
+        <source src={getAssetUrl("/Lotus_blooming.mp4")} type="video/mp4" />
       </motion.video>
 
       {/* Gradient overlay for depth */}

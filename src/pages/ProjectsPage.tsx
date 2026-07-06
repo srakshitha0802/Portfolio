@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { ExternalLink, Layers, Play, Github } from 'lucide-react';
 import PageLayout from '@/components/layouts/PageLayout';
+import { getAssetUrl } from '@/lib/utils';
 
 const projects = [
   {
@@ -183,7 +184,7 @@ const ProjectsPage: React.FC = () => {
       >
         <div className="relative aspect-video rounded-lg overflow-hidden bg-black/50">
           <video controls preload="metadata" className="w-full h-full">
-            <source src="/portfolio.mp4" type="video/mp4" />
+            <source src={getAssetUrl("/portfolio.mp4")} type="video/mp4" />
             Your browser does not support the video tag.
           </video>
           <div className="absolute top-4 left-4 flex items-center gap-2 pointer-events-none">
@@ -225,7 +226,7 @@ const ProjectsPage: React.FC = () => {
             transition={{ duration: 0.3 }}
           >
             <img
-              src="/desktop.jpg"
+              src={getAssetUrl("/desktop.jpg")}
               alt="Pink themed desktop setup"
               className="w-full h-56 md:h-64 object-cover"
             />
@@ -240,7 +241,7 @@ const ProjectsPage: React.FC = () => {
             transition={{ duration: 0.3 }}
           >
             <img
-              src="/laptop.jpg"
+              src={getAssetUrl("/laptop.jpg")}
               alt="Pink themed laptop workspace"
               className="w-full h-56 md:h-64 object-cover"
             />

@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail, Phone, MapPin, ChevronDown, Sparkles } from 'lucide-react';
 import AnimatedText from '@/components/AnimatedText';
+import { getAssetUrl } from '@/lib/utils';
 
 const HeroSection: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -42,7 +43,7 @@ const HeroSection: React.FC = () => {
         preload="auto"
         className="absolute inset-0 w-full h-full object-cover z-[1]"
       >
-        <source src="/3D_pink_lotus.mp4" type="video/mp4" />
+        <source src={getAssetUrl("/3D_pink_lotus.mp4")} type="video/mp4" />
       </video>
 
       {/* Solid dark overlay for readability */}

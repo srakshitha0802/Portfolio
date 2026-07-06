@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ParticleBackground from '@/components/ParticleBackground';
@@ -23,6 +24,20 @@ import ContactSection from '@/components/sections/ContactSection';
 gsap.registerPlugin(ScrollTrigger);
 
 const Portfolio: React.FC = () => {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const timer = setTimeout(() => {
+        const element = document.querySelector(hash);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [hash]);
+
   useEffect(() => {
     // Parallax effect for section headings
     const headings = document.querySelectorAll('.section-heading');
