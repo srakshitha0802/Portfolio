@@ -4,3 +4,6 @@ catalog:
   three: 0.180.0
 lockfileIncludeTarballUrl: false
 minimumReleaseAge: 1440
+onlyBuiltDependencies:
+  - esbuild
+  - "@biomejs/biome"

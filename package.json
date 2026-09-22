@@ -94,5 +94,11 @@
     "typescript": "~5.9.3",
     "vite": "^5.4.12",
     "vite-plugin-svgr": "^4.5.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@biomejs/biome"
+    ]
   }
 }
