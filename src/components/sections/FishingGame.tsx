@@ -51,7 +51,7 @@ interface Particle {
 
 type GameState = 'idle' | 'casting' | 'waiting' | 'biting' | 'reeling' | 'caught' | 'missed';
 
-const FishingGame: React.FC = () => {
+const FishingGame: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const gameStateRef = useRef<GameState>('idle');
   const fishesRef = useRef<GameFish[]>([]);
@@ -471,9 +471,9 @@ const FishingGame: React.FC = () => {
     }
   }, [initFishes]);
 
-  return (
-    <section id="fishing" className="relative z-10 py-32 px-6">
-      <div className="max-w-5xl mx-auto">
+  const content = (
+    <div className={embedded ? '' : 'max-w-5xl mx-auto'}>
+      {!embedded && (
         <motion.div
           ref={headingRef}
           className="text-center mb-8"
@@ -495,6 +495,7 @@ const FishingGame: React.FC = () => {
             A calming fishing experience inspired by Stardew Valley. Click to cast, wait for a bite, then click repeatedly to reel in your catch. Discover rare and legendary fish!
           </p>
         </motion.div>
+      )}
 
         {/* Scoreboard */}
         <motion.div
@@ -621,6 +622,13 @@ const FishingGame: React.FC = () => {
           </motion.div>
         )}
       </div>
+  );
+
+  if (embedded) return content;
+
+  return (
+    <section id="fishing" className="relative z-10 py-20 md:py-24 px-6">
+      {content}
     </section>
   );
 };

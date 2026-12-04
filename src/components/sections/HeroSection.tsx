@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, Phone, MapPin, ChevronDown, Sparkles } from 'lucide-react';
+import { Github, Linkedin, Globe, Mail, Phone, MapPin, ChevronDown, Sparkles } from 'lucide-react';
 import AnimatedText from '@/components/AnimatedText';
 import { getAssetUrl } from '@/lib/utils';
 
@@ -17,9 +17,16 @@ const HeroSection: React.FC = () => {
   }, []);
 
   const handleScrollDown = () => {
-    const skillsSection = document.querySelector('#skills');
-    if (skillsSection) {
-      skillsSection.scrollIntoView({ behavior: 'smooth' });
+    const projectsSection = document.querySelector('#projects');
+    if (projectsSection) {
+      projectsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const scrollToSection = (selector: string) => {
+    const el = document.querySelector(selector);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -48,7 +55,7 @@ const HeroSection: React.FC = () => {
 
       {/* Solid dark overlay for readability */}
       <div
-        className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/50 to-background/90 z-[2]"
+        className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/70 to-background/95 z-[2]"
       />
 
       {/* Radial glow behind text */}
@@ -117,14 +124,18 @@ const HeroSection: React.FC = () => {
           />
         </div>
 
-        {/* Title with shimmer */}
+        {/* Title & Professional Summary */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.2 }}
+          className="mb-8"
         >
-          <p className="text-lg md:text-2xl text-muted-foreground mb-8 font-heading font-light">
-            Full Stack Developer — AI Integrations
+          <p className="text-lg md:text-2xl text-muted-foreground mb-3 font-heading font-light">
+            Full-Stack Developer &amp; AI/ML Researcher
+          </p>
+          <p className="text-sm md:text-base text-muted-foreground/85 max-w-2xl mx-auto text-pretty leading-relaxed">
+            Computer Science student building scalable web applications with React.js, Next.js, TypeScript, Node.js, and MongoDB — backed by 12 peer-reviewed publications across IEEE conferences and international journals.
           </p>
         </motion.div>
 
@@ -133,7 +144,7 @@ const HeroSection: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.5 }}
-          className="flex flex-wrap items-center justify-center gap-4 md:gap-6 text-sm text-muted-foreground mb-10"
+          className="flex flex-wrap items-center justify-center gap-3 md:gap-4 text-sm text-muted-foreground mb-8"
         >
           {[
             { icon: Mail, text: 'srakshitha912@gmail.com' },
@@ -142,7 +153,7 @@ const HeroSection: React.FC = () => {
           ].map((item, i) => (
             <motion.span
               key={item.text}
-              className="flex items-center gap-2 glass-card px-3 py-1.5"
+              className="flex items-center gap-2 glass-card px-3.5 py-1.5"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: 1.6 + i * 0.1 }}
@@ -153,32 +164,42 @@ const HeroSection: React.FC = () => {
           ))}
         </motion.div>
 
-        {/* Social Buttons */}
+        {/* Primary CTA + Social Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.9 }}
-          className="flex items-center justify-center gap-4 mb-12"
+          transition={{ duration: 0.8, delay: 1.8 }}
+          className="flex flex-wrap items-center justify-center gap-3 mb-10"
         >
+          <button
+            type="button"
+            onClick={() => scrollToSection('#projects')}
+            className="px-6 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity shadow-[0_0_24px_rgba(229,115,153,0.3)]"
+          >
+            View Live Projects
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToSection('#contact')}
+            className="glass-card px-6 py-3 text-sm font-medium hover:border-primary/40 hover:text-primary transition-colors"
+          >
+            Contact Me
+          </button>
           {[
             { icon: Github, label: 'GitHub', href: 'https://github.com/srakshitha0802' },
             { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com/in/rakshithasemala' },
-          ].map((social, i) => (
-            <motion.a
+            { icon: Globe, label: 'Portfolio', href: 'https://srakshitha0802.github.io/portfolio' },
+          ].map((social) => (
+            <a
               key={social.label}
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-card px-6 py-3 flex items-center gap-2 text-sm font-medium hover:bg-white/10 transition-all group"
-              whileHover={{ scale: 1.05, borderColor: 'rgba(229, 115, 153, 0.4)' }}
-              whileTap={{ scale: 0.98 }}
-              initial={{ opacity: 0, x: i === 0 ? -20 : 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 2 + i * 0.15 }}
+              className="glass-card px-4 py-3 flex items-center gap-2 text-sm font-medium hover:border-primary/40 hover:text-primary transition-colors group"
             >
-              <social.icon size={18} className="group-hover:text-primary transition-colors" />
+              <social.icon size={17} className="group-hover:text-primary transition-colors" />
               {social.label}
-            </motion.a>
+            </a>
           ))}
         </motion.div>
 
@@ -186,14 +207,14 @@ const HeroSection: React.FC = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 2.3 }}
+          transition={{ duration: 0.8, delay: 2.1 }}
           className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto"
         >
           {[
-            { label: 'Projects', value: '10+', icon: '💻' },
-            { label: 'Publications', value: '7', icon: '📚' },
-            { label: 'Hackathons', value: '5+', icon: '🏆' },
-            { label: 'CGPA', value: '8.5', icon: '🎓' },
+            { label: 'Live Deployments', value: '6+', icon: '🚀' },
+            { label: 'Publications', value: '12', icon: '📚' },
+            { label: 'Hackathon Wins', value: '4x', icon: '🏆' },
+            { label: 'CGPA', value: '8.52', icon: '🎓' },
           ].map((stat, i) => (
             <motion.div
               key={stat.label}

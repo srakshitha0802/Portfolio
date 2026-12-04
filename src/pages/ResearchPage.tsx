@@ -5,33 +5,34 @@ import PageLayout from '@/components/layouts/PageLayout';
 
 const researchData = {
   ieee: [
-    { title: 'Pruning for Precision: Leveraging Feature Selection for Thyroid Diagnostic Models', venue: 'ICSSCNA 2026', type: 'Conference' },
-    { title: 'Closing the Yield Gap: Computer Vision Pipeline for Banana Disease Detection', venue: 'ICAISS 2026', type: 'Conference' },
-    { title: 'Caching-Aware Anycast Evaluation: DNS vs CDN Deployments', venue: 'MPCON 2026', type: 'Conference' },
-    { title: 'Variational Autoencoder-Based Framework for Sepsis Detection in ICU', venue: 'ICCIDS 2026', type: 'Conference' },
-    { title: 'AI-Enabled IoT Framework for Next-Hour Residential Load Forecasting', venue: 'SILCON 2025', type: 'Conference' },
-    { title: 'Hybrid Learning Models for Early Cancer Gene Detection', venue: 'ICE2CPT 2025', type: 'Conference' },
+    { title: 'Closing the Yield Gap: Computer Vision Pipeline for Banana Disease Detection', venue: 'IEEE ICAISS 2026', type: 'Computer Vision & Deep Learning' },
+    { title: 'Pruning for Precision: Leveraging Feature Selection for Thyroid Diagnostic Models', venue: 'IEEE ICSSCNA 2026', type: 'Feature Selection & ML' },
+    { title: 'Forecasting and Interpreting Inflation Trends: ML Framework for CPI Analysis', venue: 'IEEE I-SMAC 2025', type: 'Time-Series ML & XAI' },
+    { title: 'AI-Enabled IoT Framework for Next-Hour Residential Load Forecasting', venue: 'IEEE SILCON 2025', type: 'IoT & Predictive Analytics' },
+    { title: 'Caching-Aware Anycast Evaluation: DNS vs CDN Deployments', venue: 'IEEE MPCON 2026', type: 'Networking Systems' },
+    { title: 'Variational Autoencoder-Based Framework for Sepsis Detection in ICU', venue: 'IEEE ICCIDS 2026', type: 'Healthcare AI & Deep Learning' },
   ],
   journals: [
-    { title: 'Unlocking the Power of Machine Learning for Diabetes Prediction: A Comparative Evaluation', venue: 'Research Paper, 2026', publisher: 'Journal of Advancement in Parallel Computing', doi: '10.5281/zenodo.17275393', date: '06/10/2025' },
-    { title: 'A New Dimension in Metaheuristics: A Survey of Quantum-Inspired Evolutionary Search', venue: 'Research Survey, 2026', publisher: 'Journal of Network Security and Data Mining', doi: '10.5281/zenodo.17367616', date: '16/10/2025' },
-    { title: 'Smart Energy Forecasting: Harnessing Machine Learning for Consumption Prediction', venue: 'Research Paper, 2026', publisher: 'Advancement of Computer Technology and its Applications', doi: '10.5281/zenodo.17482704', date: '30/10/2025' },
-    { title: 'Empowering Farmers: AI Solutions for Early Pomegranate Disease Detection', venue: 'Research Paper, 2026', publisher: 'Journal of Advance Research in Mobile Computing', doi: '10.5281/zenodo.17284996', date: '07/10/2025' },
+    { title: 'Optimized Feature Selection on Breast Cancer Prevention Identifier and Classification', venue: 'Research Paper, 2026', publisher: 'Advancement of Computer Technology and its Applications', doi: '10.5281/zenodo.17173678', date: '22/09/2025' },
     { title: 'Echoes in the Metaverse: Optimized Speech-NLP Models for Immersive Digital Twin Interaction', venue: 'Research Paper, 2026', publisher: 'Journal of Advancement in Parallel Computing', doi: '10.5281/zenodo.17275615', date: '06/10/2025' },
+    { title: 'Smart Energy Forecasting: Harnessing Machine Learning for Consumption Prediction', venue: 'Research Paper, 2026', publisher: 'Advancement of Computer Technology and its Applications', doi: '10.5281/zenodo.17482704', date: '30/10/2025' },
+    { title: 'Unlocking the Power of Machine Learning for Diabetes Prediction: A Comparative Evaluation', venue: 'Research Paper, 2026', publisher: 'Research and Reviews: Advancement in Robotics', doi: '10.5281/zenodo.17275393', date: '06/10/2025' },
+    { title: 'Empowering Farmers: AI Solutions for Early Pomegranate Disease Detection', venue: 'Research Paper, 2026', publisher: 'Journal of Advance Research in Mobile Computing', doi: '10.5281/zenodo.17284996', date: '07/10/2025' },
+    { title: 'A New Dimension in Metaheuristics: A Survey of Quantum-Inspired Evolutionary Search', venue: 'Research Survey, 2026', publisher: 'Journal of Network Security and Data Mining', doi: '10.5281/zenodo.17367616', date: '16/10/2025' },
   ],
   presentations: [
+    { title: 'Inflation Forecasting with ML', venue: 'IEEE I-SMAC 2025, Nepal', type: 'Oral Presentation' },
     { title: 'CO2 Impact on Temperature', venue: 'E2A-2025, NIT Silchar', type: 'Oral Presentation' },
-    { title: 'Inflation Forecasting with ML', venue: 'I-SMAC 2025, Nepal', type: 'Oral Presentation' },
   ],
 };
 
 const achievements = [
-  { title: 'Future Founder – Ratan Tata Innovation Hub (RTIH)', detail: '' },
-  { title: 'National Finalist – Smart India Hackathon', detail: 'Government of India initiative' },
-  { title: 'National Finalist – Codex 3.0 Hackathon', detail: '' },
-  { title: 'Winner – Idea Fusion Innovation Competition', detail: '50+ teams competed' },
-  { title: 'Top 15 Finalist – IEEE Road Safety Innovation Challenge', detail: '' },
-  { title: 'Multiple IEEE Publications During Undergraduate Studies', detail: '6 conference papers published' },
+  { title: 'Best Intern – Belvo Ventures Group', detail: 'Recognized for leadership & full-stack product delivery' },
+  { title: 'Future Founder – Ratan Tata Innovation Hub (RTIH)', detail: 'Selected for Moodverse AI Mood Analysis Platform' },
+  { title: '4x Hackathon Winner', detail: 'Noodsync Ideathon 2026, AIGINITE, Pitch Her, and Idea Fusion' },
+  { title: 'Finalist – Codex 3.0 National Hackathon & Smart India Hackathon (Internal)', detail: 'National-level engineering competition' },
+  { title: 'Semi Finalist – Flipkart Grid 8.0', detail: 'National engineering & innovation challenge' },
+  { title: 'Campus Ambassador – E-Cell, IIT Bombay', detail: 'Leadership & entrepreneurship outreach; IEEE Student Member' },
 ];
 
 function ResearchCard({
@@ -79,7 +80,7 @@ const ResearchPage: React.FC = () => {
   return (
     <PageLayout
       title="Research & Publications"
-      subtitle="Academic contributions spanning healthcare AI, computer vision, IoT forecasting, networking systems, and predictive analytics."
+      subtitle="12 peer-reviewed publications (6 IEEE conference papers and 6 international journal papers) across Machine Learning, Deep Learning, Computer Vision, NLP, and Time-Series Forecasting."
     >
       {/* Publications Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
@@ -196,10 +197,10 @@ const ResearchPage: React.FC = () => {
       >
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
-            { value: '6', label: 'IEEE Papers' },
-            { value: '5', label: 'Journal Articles' },
-            { value: '2', label: 'Presentations' },
-            { value: '6', label: 'Achievements' },
+            { value: '12', label: 'Peer-Reviewed Papers' },
+            { value: '6', label: 'IEEE Conference Papers' },
+            { value: '6', label: 'Journal Articles' },
+            { value: '4x', label: 'Hackathon Wins' },
           ].map((stat, i) => (
             <motion.div
               key={stat.label}

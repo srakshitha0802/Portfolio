@@ -1,41 +1,41 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Briefcase, Calendar, MapPin } from 'lucide-react';
+import { Briefcase, Calendar, MapPin, ExternalLink } from 'lucide-react';
 
-const experiences = [
+interface ExperienceItem {
+  company: string;
+  role: string;
+  type: string;
+  period: string;
+  highlights: string[];
+  products?: { name: string; label: string; url: string }[];
+}
+
+const experiences: ExperienceItem[] = [
   {
-    company: 'IncuxAI (Startup)',
-    role: 'Full Stack Developer',
-    type: 'Remote / In-office',
-    period: 'May 2026 – Jul 2026',
+    company: 'Belvo Ventures Group — Team Lead',
+    role: 'Software Developer Intern',
+    type: 'Remote',
+    period: '2026 – Present',
     highlights: [
-      'Developed core frontend modules using React.js and TypeScript, improving UI responsiveness by 25%',
-      'Built and deployed RESTful APIs with Node.js/Express and MongoDB, handling 1k+ daily requests',
-      'Integrated third-party authentication (OAuth) and real-time data sync for internal dashboards',
-      'Shipped 3 major features in 2 months in an agile startup environment',
+      'Contributing to full-stack product development across Oralix (dental management), Hridayam (educational platform), and Amora (gifting platform)',
+      'Working on full-stack development, REST API integration, authentication, responsive interfaces, and application workflows',
+      'Coordinating team tasks, GitHub collaboration, code integration, and project delivery as a team lead',
+    ],
+    products: [
+      { name: 'Oralix', label: 'Dental Management', url: 'https://oralix-peach.vercel.app/' },
+      { name: 'Hridayam', label: 'Educational Platform', url: 'https://hridayam-pi.vercel.app/' },
+      { name: 'Amora', label: 'Gifting Platform', url: 'https://amora-rho-tawny.vercel.app/' },
     ],
   },
   {
-    company: 'SmartBridge',
+    company: 'IncuxAI',
     role: 'Full Stack Developer Intern',
     type: 'Remote',
     period: '2025',
     highlights: [
-      'Architected DocSpot, a full-stack health platform automating doctor-patient scheduling',
-      'Engineered secure REST APIs with Node.js/Express (JWT, scheduling)',
-      'Designed MongoDB schemas for transactional consistency',
-      'Built reusable React components with clean state management',
-    ],
-  },
-  {
-    company: 'AICTE Virtual Internship (EduSkills)',
-    role: 'AI Developer Intern',
-    type: 'Remote',
-    period: '2024',
-    highlights: [
-      'Built AI chatbot using Python and NLP (intent recognition, tokenization)',
-      'Improved query resolution speed by 30%',
-      'Prototyped AI customer support automation',
+      'Developed Internship Management and Collaboration Portal using React.js and TypeScript frontend components for an AI-focused dashboard',
+      'Worked on REST API integration, backend functionality, database operations, authentication, and debugging',
     ],
   },
 ];
@@ -126,6 +126,24 @@ function ExperienceCard({
                 </motion.li>
               ))}
             </ul>
+
+            {exp.products && exp.products.length > 0 && (
+              <div className="mt-4 pt-4 border-t border-border/30 flex flex-wrap gap-2">
+                {exp.products.map((product) => (
+                  <a
+                    key={product.name}
+                    href={product.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-colors"
+                  >
+                    <span className="font-medium">{product.name}</span>
+                    <span className="text-muted-foreground">({product.label})</span>
+                    <ExternalLink size={11} />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         </motion.div>
       </div>
@@ -140,7 +158,7 @@ const ExperienceSection: React.FC = () => {
   const isHeadingInView = useInView(headingRef, { once: true, margin: '-100px' });
 
   return (
-    <section id="experience" className="relative z-10 py-32 px-6">
+    <section id="experience" className="relative z-10 py-20 md:py-24 px-6">
       <div className="max-w-5xl mx-auto">
         <motion.div
           ref={headingRef}

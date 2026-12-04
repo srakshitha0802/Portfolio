@@ -137,7 +137,7 @@ function RobotFallback() {
   );
 }
 
-const InteractiveRobot: React.FC = () => {
+const InteractiveRobot: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const [themeIndex, setThemeIndex] = useState(0);
   const [isDancing, setIsDancing] = useState(false);
   const [autoRotate, setAutoRotate] = useState(true);
@@ -158,9 +158,9 @@ const InteractiveRobot: React.FC = () => {
     setClickCount((c) => c + 1);
   };
 
-  return (
-    <section id="robot" className="relative z-10 py-32 px-6">
-      <div className="max-w-6xl mx-auto">
+  const content = (
+    <div className={embedded ? '' : 'max-w-6xl mx-auto'}>
+      {!embedded && (
         <motion.div
           ref={headingRef}
           className="text-center mb-10"
@@ -182,6 +182,7 @@ const InteractiveRobot: React.FC = () => {
             Click the robot to change its theme, toggle dance mode, and explore. It is interactive — try it!
           </p>
         </motion.div>
+      )}
 
         {/* Scoreboard */}
         <motion.div
@@ -337,6 +338,13 @@ const InteractiveRobot: React.FC = () => {
           </div>
         </motion.div>
       </div>
+  );
+
+  if (embedded) return content;
+
+  return (
+    <section id="robot" className="relative z-10 py-20 md:py-24 px-6">
+      {content}
     </section>
   );
 };

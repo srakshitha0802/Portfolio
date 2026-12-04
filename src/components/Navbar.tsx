@@ -6,11 +6,11 @@ import { useTheme } from '@/contexts/ThemeContext';
 
 const navItems = [
   { label: 'Home', href: '#hero', path: '/' },
-  { label: 'Skills', href: '#skills', path: '/' },
-  { label: 'Experience', href: '#experience', path: '/' },
   { label: 'Projects', href: '#projects', path: '/projects' },
+  { label: 'Experience', href: '#experience', path: '/' },
+  { label: 'Skills', href: '#skills', path: '/' },
   { label: 'Research', href: '#research', path: '/research' },
-  { label: '3D Model', href: '#model', path: '/' },
+  { label: '3D Lab', href: '#model', path: '/' },
   { label: 'Contact', href: '#contact', path: '/' },
 ];
 

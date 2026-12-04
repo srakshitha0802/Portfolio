@@ -1,217 +1,240 @@
-import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { ExternalLink, Layers, Play, Github } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { ExternalLink, Github, Play, Globe, Code2, Maximize2, X } from 'lucide-react';
 import PageLayout from '@/components/layouts/PageLayout';
 import { getAssetUrl } from '@/lib/utils';
+import { liveDeployedProjects, githubProjects, type ProjectItem } from '@/data/projects';
 
-const projects = [
-  {
-    title: 'Moodverse',
-    subtitle: 'AI Mental Health Platform',
-    stack: ['React.js', 'Node.js', 'MongoDB', 'DistilBERT'],
-    description: 'Full-stack sentiment analysis platform with DistilBERT NLP via REST APIs achieving 85% accuracy. Built with a focus on real-time user experience and mental health monitoring.',
-    highlights: [
-      'Interactive mood tracking dashboards with data visualization',
-      'Recognized by Ratan Tata Innovation Hub (RTIH) for innovation',
-      'Real-time sentiment analysis pipeline with sub-second inference',
-      'User-friendly interface designed for accessibility',
-    ],
-    color: 'from-rose-500/20 to-pink-500/20',
-    accent: '#E57399',
-    status: 'Completed',
-  },
-  {
-    title: 'AI Timetable Generator',
-    subtitle: 'Automated Scheduling System',
-    stack: ['React.js', 'Flask', 'Python', 'REST APIs'],
-    description: 'Automated schedule generation system that reduced conflicts by 40% through intelligent constraint-based algorithms. Designed for educational institutions.',
-    highlights: [
-      'PDF and Excel export functionality for generated schedules',
-      'Dynamic editing interface with drag-and-drop support',
-      'Multi-constraint optimization for faculty and room availability',
-      'Conflict detection and resolution engine',
-    ],
-    color: 'from-purple-500/20 to-pink-500/20',
-    accent: '#C084D1',
-    status: 'Completed',
-  },
-  {
-    title: 'Entresst-AI',
-    subtitle: 'Career Recommendation Engine',
-    stack: ['Next.js', 'TypeScript', 'TensorFlow.js'],
-    description: 'Client-side ML inference for career recommendations reducing latency by 50%. Uses personality assessment and skill matching to suggest optimal career paths.',
-    highlights: [
-      'Optimized Core Web Vitals with SSR and SSG architecture',
-      'Client-side TensorFlow.js model inference for privacy',
-      'Real-time recommendation scoring with confidence intervals',
-      'Progressive web app with offline support',
-    ],
-    color: 'from-pink-500/20 to-rose-400/20',
-    accent: '#F5A0BC',
-    status: 'Completed',
-  },
-  {
-    title: 'MandiSense',
-    subtitle: 'Agricultural Intelligence',
-    stack: ['React.js', 'Node.js', 'MongoDB', 'Chart.js'],
-    description: 'Real-time commodity price monitoring platform with mobile-first design for low-bandwidth environments. Helps farmers make data-driven selling decisions.',
-    highlights: [
-      'Real-time price charts with historical trend analysis',
-      'Mobile-first responsive design for rural accessibility',
-      'Low-bandwidth optimization with data caching',
-      'Multi-market price comparison dashboard',
-    ],
-    color: 'from-rose-400/20 to-pink-600/20',
-    accent: '#D484A8',
-    status: 'In Progress',
-  },
-];
+type FilterTab = 'all' | 'live' | 'github';
 
-function ProjectDetailCard({ project, index }: { project: (typeof projects)[0]; index: number }) {
+function ProjectDetailCard({
+  project,
+  index,
+  onPreview,
+}: {
+  project: ProjectItem;
+  index: number;
+  onPreview: (project: ProjectItem) => void;
+}) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
+  const isInView = useInView(ref, { once: true, margin: '-60px' });
 
   return (
-    <motion.div
+    <motion.article
       ref={ref}
-      className="glass-card p-6 md:p-8 group relative overflow-hidden"
-      initial={{ opacity: 0, y: 60 }}
+      className="glass-card overflow-hidden group"
+      initial={{ opacity: 0, y: 36 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay: index * 0.12, ease: 'easeOut' }}
+      transition={{ duration: 0.55, delay: Math.min(index * 0.06, 0.3), ease: 'easeOut' }}
     >
-      <motion.div
-        className={`absolute inset-0 rounded-xl bg-gradient-to-br ${project.color}`}
-        initial={{ opacity: 0 }}
-        whileHover={{ opacity: 1 }}
-        transition={{ duration: 0.4 }}
-      />
-      <div
-        className="absolute -top-20 -right-20 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none"
-        style={{ background: project.accent }}
-      />
-
-      <div className="relative z-10">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <motion.div
-                className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center"
-                whileHover={{ rotate: 360, scale: 1.1 }}
-                transition={{ duration: 0.6 }}
-              >
-                <Layers size={20} className="text-primary" />
-              </motion.div>
-              <div>
-                <h3 className="font-heading text-xl md:text-2xl font-semibold">{project.title}</h3>
-                <p className="text-sm text-primary">{project.subtitle}</p>
+      <div className={`grid grid-cols-1 ${project.screenshot ? 'lg:grid-cols-12' : ''}`}>
+        {project.screenshot && (
+          <div className="lg:col-span-5 relative border-b lg:border-b-0 lg:border-r border-border/50 bg-black/40">
+            <div className="flex items-center justify-between px-3 py-2 bg-black/50 border-b border-white/10">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-400/70" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-300/70" />
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/70" />
               </div>
+              <span className="text-[11px] text-muted-foreground truncate max-w-[190px] font-mono">
+                {project.liveUrl?.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+              </span>
+              <button
+                type="button"
+                onClick={() => onPreview(project)}
+                className="text-muted-foreground hover:text-primary transition-colors"
+                aria-label={`Expand ${project.title} screenshot`}
+              >
+                <Maximize2 size={13} />
+              </button>
             </div>
-            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${
-              project.status === 'Completed' ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'
-            }`}>
-              <span className={`w-1.5 h-1.5 rounded-full ${project.status === 'Completed' ? 'bg-success' : 'bg-warning'}`} />
-              {project.status}
-            </span>
+            <button
+              type="button"
+              onClick={() => onPreview(project)}
+              className="block w-full aspect-[16/10] lg:h-[calc(100%-33px)] lg:aspect-auto overflow-hidden cursor-zoom-in relative"
+              aria-label={`Preview ${project.title} screenshot`}
+            >
+              <img
+                src={getAssetUrl(project.screenshot)}
+                alt={`${project.title} live website screenshot`}
+                loading="lazy"
+                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </button>
           </div>
-          <div className="flex items-center gap-2">
-            <motion.button
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.95 }}
-              className="glass-card p-2.5 flex items-center gap-2 text-xs font-medium hover:border-primary/30 transition-colors"
-            >
-              <Github size={14} />
-              <span className="hidden md:inline">Source</span>
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.95 }}
-              className="glass-card p-2.5 flex items-center gap-2 text-xs font-medium hover:border-primary/30 transition-colors"
-            >
-              <ExternalLink size={14} />
-              <span className="hidden md:inline">Live Demo</span>
-            </motion.button>
+        )}
+
+        <div className={`${project.screenshot ? 'lg:col-span-7' : ''} p-6 md:p-7 flex flex-col`}>
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-4">
+            <div>
+              <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-medium">
+                  {project.tag}
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-success/15 text-success border border-success/25">
+                  <span className="w-1.5 h-1.5 rounded-full bg-success" />
+                  {project.status}
+                </span>
+              </div>
+              <h3 className="font-heading text-xl md:text-2xl font-semibold text-foreground">
+                {project.title}
+              </h3>
+              <p className="text-sm text-primary font-medium">{project.subtitle}</p>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-card px-3.5 py-2 inline-flex items-center gap-1.5 text-xs font-medium hover:border-primary/40 hover:text-primary transition-colors"
+              >
+                <Github size={14} />
+                GitHub
+              </a>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3.5 py-2 rounded-xl bg-primary text-primary-foreground inline-flex items-center gap-1.5 text-xs font-medium hover:opacity-90 transition-opacity"
+                >
+                  <ExternalLink size={14} />
+                  Live Demo
+                </a>
+              )}
+            </div>
           </div>
+
+          <p className="text-sm md:text-base text-muted-foreground mb-4 text-pretty leading-relaxed">
+            {project.description}
+          </p>
+
+          <div className="flex flex-wrap gap-1.5 mb-4">
+            {project.stack.map((tech) => (
+              <span
+                key={tech}
+                className="text-xs px-2.5 py-1 rounded-md bg-white/5 border border-border/60 text-muted-foreground"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <ul className="space-y-1.5 mt-auto">
+            {project.highlights.map((highlight, i) => (
+              <li
+                key={i}
+                className="text-xs md:text-sm text-muted-foreground flex items-start gap-2"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-primary/70 mt-1.5 shrink-0" />
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <p className="text-muted-foreground mb-5 text-pretty leading-relaxed">{project.description}</p>
-
-        <div className="flex flex-wrap gap-2 mb-5">
-          {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="text-xs px-3 py-1.5 rounded-md bg-white/5 border border-border/50 text-muted-foreground"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-
-        <ul className="space-y-2.5">
-          {project.highlights.map((highlight, i) => (
-            <motion.li
-              key={i}
-              className="text-sm text-muted-foreground flex items-start gap-2"
-              initial={{ opacity: 0, x: -5 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.3, delay: 0.3 + i * 0.06 }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-primary/60 mt-1.5 shrink-0" />
-              {highlight}
-            </motion.li>
-          ))}
-        </ul>
       </div>
-    </motion.div>
+    </motion.article>
   );
 }
 
 const ProjectsPage: React.FC = () => {
+  const [activeTab, setActiveTab] = useState<FilterTab>('all');
+  const [previewProject, setPreviewProject] = useState<ProjectItem | null>(null);
   const videoRef = useRef(null);
   const isVideoInView = useInView(videoRef, { once: true, margin: '-80px' });
 
+  const displayedProjects =
+    activeTab === 'live'
+      ? liveDeployedProjects
+      : activeTab === 'github'
+        ? githubProjects
+        : [...liveDeployedProjects, ...githubProjects];
+
   return (
     <PageLayout
-      title="Featured Projects"
-      subtitle="A showcase of full-stack applications, AI integrations, and innovative solutions built with passion and precision."
+      title="Projects & Deployments"
+      subtitle="Live Vercel deployments with interactive previews alongside full-stack and AI/ML repositories from GitHub."
     >
+      {/* Filter Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div className="flex flex-wrap items-center gap-2">
+          {[
+            { id: 'all' as FilterTab, label: `All (${liveDeployedProjects.length + githubProjects.length})`, icon: Code2 },
+            { id: 'live' as FilterTab, label: `Live Deployed (${liveDeployedProjects.length})`, icon: Globe },
+            { id: 'github' as FilterTab, label: `GitHub Repositories (${githubProjects.length})`, icon: Github },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs md:text-sm font-medium transition-all ${
+                activeTab === tab.id
+                  ? 'bg-primary text-primary-foreground shadow-[0_0_20px_rgba(229,115,153,0.28)]'
+                  : 'glass-card text-muted-foreground hover:text-foreground hover:border-primary/30'
+              }`}
+            >
+              <tab.icon size={14} />
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <a
+          href="https://github.com/srakshitha0802?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 glass-card px-4 py-2 text-xs font-medium hover:border-primary/40 hover:text-primary transition-colors"
+        >
+          <Github size={14} />
+          All GitHub Repos
+          <ExternalLink size={12} />
+        </a>
+      </div>
+
+      {/* Project Cards */}
+      <div className="grid grid-cols-1 gap-6 mb-16">
+        {displayedProjects.map((project, index) => (
+          <ProjectDetailCard
+            key={project.id}
+            project={project}
+            index={index}
+            onPreview={setPreviewProject}
+          />
+        ))}
+      </div>
+
       {/* Demo Video */}
       <motion.div
         ref={videoRef}
         className="glass-card p-2 md:p-4 mb-12 overflow-hidden"
-        initial={{ opacity: 0, y: 40, scale: 0.97 }}
-        animate={isVideoInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-        transition={{ duration: 0.7 }}
+        initial={{ opacity: 0, y: 30 }}
+        animate={isVideoInView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6 }}
       >
         <div className="relative aspect-video rounded-lg overflow-hidden bg-black/50">
           <video controls preload="metadata" className="w-full h-full">
-            <source src={getAssetUrl("/portfolio.mp4")} type="video/mp4" />
+            <source src={getAssetUrl('/portfolio.mp4')} type="video/mp4" />
             Your browser does not support the video tag.
           </video>
           <div className="absolute top-4 left-4 flex items-center gap-2 pointer-events-none">
             <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
               <Play size={14} className="text-primary ml-0.5" />
             </div>
-            <span className="text-xs font-medium text-foreground bg-black/50 px-2 py-1 rounded">
+            <span className="text-xs font-medium text-foreground bg-black/60 px-2.5 py-1 rounded">
               Portfolio Demo Reel
             </span>
           </div>
         </div>
       </motion.div>
 
-      {/* Project Cards */}
-      <div className="grid grid-cols-1 gap-6 mb-16">
-        {projects.map((project, index) => (
-          <ProjectDetailCard key={project.title} project={project} index={index} />
-        ))}
-      </div>
-
       {/* Workspace Gallery */}
       <motion.div
         className="glass-card p-6 md:p-8"
-        initial={{ opacity: 0, y: 50 }}
+        initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
-        transition={{ duration: 0.8 }}
+        transition={{ duration: 0.6 }}
       >
         <div className="flex items-center gap-2 mb-6">
           <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -220,38 +243,94 @@ const ProjectsPage: React.FC = () => {
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <motion.div
-            className="relative rounded-lg overflow-hidden group"
-            whileHover={{ scale: 1.02 }}
-            transition={{ duration: 0.3 }}
-          >
+          <div className="relative rounded-lg overflow-hidden group">
             <img
-              src={getAssetUrl("/desktop.jpg")}
-              alt="Pink themed desktop setup"
-              className="w-full h-56 md:h-64 object-cover"
+              src={getAssetUrl('/desktop.jpg')}
+              alt="Desktop development setup"
+              className="w-full h-56 md:h-64 object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <div className="absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <span className="text-xs font-medium text-foreground">Development Station</span>
             </div>
-          </motion.div>
-          <motion.div
-            className="relative rounded-lg overflow-hidden group"
-            whileHover={{ scale: 1.02 }}
-            transition={{ duration: 0.3 }}
-          >
+          </div>
+          <div className="relative rounded-lg overflow-hidden group">
             <img
-              src={getAssetUrl("/laptop.jpg")}
-              alt="Pink themed laptop workspace"
-              className="w-full h-56 md:h-64 object-cover"
+              src={getAssetUrl('/laptop.jpg')}
+              alt="Laptop workspace"
+              className="w-full h-56 md:h-64 object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <div className="absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <span className="text-xs font-medium text-foreground">Creative Space</span>
             </div>
-          </motion.div>
+          </div>
         </div>
       </motion.div>
+
+      {/* Screenshot Lightbox Modal */}
+      <AnimatePresence>
+        {previewProject && previewProject.screenshot && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPreviewProject(null)}
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 md:p-8"
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="glass-card max-w-5xl w-full overflow-hidden border border-white/20"
+            >
+              <div className="flex items-center justify-between px-4 py-3 border-b border-border/50 bg-black/40">
+                <h4 className="font-heading text-base font-semibold text-foreground">
+                  {previewProject.title} — {previewProject.subtitle}
+                </h4>
+                <div className="flex items-center gap-2">
+                  {previewProject.liveUrl && (
+                    <a
+                      href={previewProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-xs font-medium hover:opacity-90"
+                    >
+                      <ExternalLink size={12} />
+                      Open Live Site
+                    </a>
+                  )}
+                  <a
+                    href={previewProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass-card text-xs font-medium hover:border-primary/40"
+                  >
+                    <Github size={12} />
+                    GitHub
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewProject(null)}
+                    className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-foreground transition-colors"
+                    aria-label="Close screenshot preview"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+              </div>
+              <div className="bg-black">
+                <img
+                  src={getAssetUrl(previewProject.screenshot)}
+                  alt={`${previewProject.title} full screenshot`}
+                  className="w-full max-h-[78vh] object-contain mx-auto"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </PageLayout>
   );
 };

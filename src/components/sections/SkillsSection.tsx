@@ -1,57 +1,69 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Code, Wrench, Cpu, Megaphone } from 'lucide-react';
+import { Code, Layout, Server, Database, Cpu, Wrench } from 'lucide-react';
 
 const skillCategories = [
   {
     icon: Code,
-    title: 'Programming Languages',
+    title: 'Languages',
     skills: [
-      { name: 'JavaScript', level: 'Advanced' },
-      { name: 'TypeScript', level: 'Advanced' },
-      { name: 'Python', level: 'Advanced' },
-      { name: 'HTML5', level: 'Intermediate' },
-      { name: 'CSS3', level: 'Intermediate' },
+      { name: 'Java' },
+      { name: 'Python' },
+      { name: 'JavaScript' },
+      { name: 'TypeScript' },
+      { name: 'SQL' },
     ],
   },
   {
-    icon: Wrench,
-    title: 'Tools & Frameworks',
+    icon: Layout,
+    title: 'Frontend',
     skills: [
-      { name: 'React.js', level: '' },
-      { name: 'Next.js', level: '' },
-      { name: 'Node.js', level: '' },
-      { name: 'Express', level: '' },
-      { name: 'Flask', level: '' },
-      { name: 'Git & GitHub', level: '' },
-      { name: 'npm', level: '' },
-      { name: 'Postman', level: '' },
+      { name: 'React.js' },
+      { name: 'Next.js' },
+      { name: 'HTML' },
+      { name: 'CSS' },
+      { name: 'Responsive Design' },
+    ],
+  },
+  {
+    icon: Server,
+    title: 'Backend',
+    skills: [
+      { name: 'Node.js' },
+      { name: 'Express.js' },
+      { name: 'REST APIs' },
+      { name: 'Authentication' },
+    ],
+  },
+  {
+    icon: Database,
+    title: 'Databases',
+    skills: [
+      { name: 'MongoDB' },
+      { name: 'Supabase' },
     ],
   },
   {
     icon: Cpu,
-    title: 'Technologies',
+    title: 'AI / ML',
     skills: [
-      { name: 'MongoDB', level: '' },
-      { name: 'PostgreSQL', level: '' },
-      { name: 'Prisma ORM', level: '' },
-      { name: 'Tailwind CSS', level: '' },
-      { name: 'REST APIs', level: '' },
-      { name: 'NLP (DistilBERT)', level: '' },
-      { name: 'Scikit-learn', level: '' },
-      { name: 'TensorFlow.js', level: '' },
-      { name: 'SSR/SSG', level: '' },
-      { name: 'Web Vitals', level: '' },
+      { name: 'TensorFlow' },
+      { name: 'PyTorch' },
+      { name: 'Scikit-learn' },
+      { name: 'OpenCV' },
+      { name: 'Keras' },
+      { name: 'NLP' },
     ],
   },
   {
-    icon: Megaphone,
-    title: 'Others',
+    icon: Wrench,
+    title: 'Tools',
     skills: [
-      { name: 'Public Speaking', level: '' },
-      { name: 'Tech Writing', level: '' },
-      { name: 'Event Organization', level: '' },
-      { name: 'Problem Solving', level: '' },
+      { name: 'Git' },
+      { name: 'GitHub' },
+      { name: 'Docker' },
+      { name: 'Postman' },
+      { name: 'Vercel' },
     ],
   },
 ];
@@ -95,18 +107,9 @@ function SkillCard({ category, index }: { category: typeof skillCategories[0]; i
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.3, delay: index * 0.12 + si * 0.04 }}
               whileHover={{ scale: 1.08, y: -2 }}
-              className={`inline-flex items-center px-3 py-1.5 rounded-full text-sm cursor-default transition-all duration-200 ${
-                skill.level === 'Advanced'
-                  ? 'bg-primary/20 text-primary border border-primary/30 shadow-[0_0_10px_rgba(229,115,153,0.15)]'
-                  : skill.level === 'Intermediate'
-                    ? 'bg-secondary text-secondary-foreground border border-border'
-                    : 'bg-white/5 text-foreground border border-border/50 hover:border-primary/20'
-              }`}
+              className="inline-flex items-center px-3 py-1.5 rounded-full text-sm cursor-default transition-all duration-200 bg-white/5 text-foreground border border-border/50 hover:border-primary/30 hover:bg-primary/10 hover:text-primary"
             >
               {skill.name}
-              {skill.level && (
-                <span className="ml-1.5 text-xs opacity-60">({skill.level})</span>
-              )}
             </motion.span>
           ))}
         </div>
@@ -120,7 +123,7 @@ const SkillsSection: React.FC = () => {
   const isHeadingInView = useInView(headingRef, { once: true, margin: '-100px' });
 
   return (
-    <section id="skills" className="relative z-10 py-32 px-6">
+    <section id="skills" className="relative z-10 py-20 md:py-24 px-6">
       <div className="max-w-7xl mx-auto">
         <motion.div
           ref={headingRef}
@@ -133,11 +136,11 @@ const SkillsSection: React.FC = () => {
             Skills & <span className="text-primary">Expertise</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-pretty">
-            A comprehensive toolkit spanning frontend, backend, AI/ML, and DevOps technologies.
+            A full-stack and AI/ML engineering toolkit spanning languages, web frameworks, databases, deep learning, and developer tooling.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 card-grid">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 card-grid">
           {skillCategories.map((category, index) => (
             <SkillCard key={category.title} category={category} index={index} />
           ))}

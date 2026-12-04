@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Send, Mail, Phone, MapPin, Github, Linkedin, CheckCircle } from 'lucide-react';
+import { Send, Mail, Phone, MapPin, Github, Linkedin, Globe, CheckCircle } from 'lucide-react';
 
 const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -80,7 +80,7 @@ const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="relative z-10 py-32 px-6">
+    <section id="contact" className="relative z-10 py-20 md:py-24 px-6">
       <div className="max-w-5xl mx-auto">
         <motion.div
           ref={headingRef}
@@ -93,7 +93,7 @@ const ContactSection: React.FC = () => {
             Get In <span className="text-primary">Touch</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-pretty">
-            Open to collaborations, internships, and full-time opportunities in full-stack and AI development.
+            Open to software engineering roles, full-stack development internships, and AI/ML research collaborations.
           </p>
         </motion.div>
 
@@ -150,6 +150,7 @@ const ContactSection: React.FC = () => {
                     {[
                       { icon: Github, href: 'https://github.com/srakshitha0802', label: 'GitHub' },
                       { icon: Linkedin, href: 'https://linkedin.com/in/rakshithasemala', label: 'LinkedIn' },
+                      { icon: Globe, href: 'https://srakshitha0802.github.io/portfolio', label: 'Portfolio' },
                     ].map((social) => (
                       <motion.a
                         key={social.label}

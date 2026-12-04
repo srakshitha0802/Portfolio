@@ -5,41 +5,42 @@ import { BookOpen, FileText, Mic, Award, Trophy, BadgeCheck, GraduationCap, Arro
 
 const researchData = {
   ieee: [
-    { title: 'Pruning for Precision: Leveraging Feature Selection for Thyroid Diagnostic Models', venue: 'ICSSCNA 2026' },
-    { title: 'Closing the Yield Gap: Computer Vision Pipeline for Banana Disease Detection', venue: 'ICAISS 2026' },
-    { title: 'Caching-Aware Anycast Evaluation: DNS vs CDN Deployments', venue: 'MPCON 2026' },
-    { title: 'Variational Autoencoder-Based Framework for Sepsis Detection in ICU', venue: 'ICCIDS 2026' },
-    { title: 'AI-Enabled IoT Framework for Next-Hour Residential Load Forecasting', venue: 'SILCON 2025' },
-    { title: 'Hybrid Learning Models for Early Cancer Gene Detection', venue: 'ICE2CPT 2025' },
+    { title: 'Banana Disease Detection (Computer Vision & Deep Learning)', venue: 'IEEE ICAISS 2026' },
+    { title: 'Thyroid Diagnostic Models (Feature Selection & Machine Learning)', venue: 'IEEE ICSSCNA 2026' },
+    { title: 'CPI Inflation Forecasting (Time-Series ML & Explainable AI)', venue: 'IEEE I-SMAC 2025' },
+    { title: 'Residential Load Forecasting (IoT & Predictive Analytics)', venue: 'IEEE SILCON 2025' },
+    { title: 'Caching-Aware Anycast Evaluation: DNS vs CDN Deployments', venue: 'IEEE MPCON 2026' },
+    { title: 'Variational Autoencoder-Based Framework for Sepsis Detection in ICU', venue: 'IEEE ICCIDS 2026' },
   ],
   journals: [
-    { title: 'Learning for Diabetes Prediction: A Comparative Evaluation', venue: 'Research Paper, 2026' },
-    { title: 'A New Dimension in Metaheuristics: Quantum-Inspired Evolutionary Search', venue: 'Research Survey, 2026' },
+    { title: 'Optimized Feature Selection on Breast Cancer Prevention Identifier and Classification', venue: 'International Journal, 2026' },
+    { title: 'Echoes in the Metaverse: Optimized Speech-NLP Models for Digital Twin Interaction', venue: 'International Journal, 2026' },
+    { title: 'Smart Energy Forecasting: Harnessing Machine Learning for Consumption Prediction', venue: 'International Journal, 2026' },
+    { title: 'Unlocking the Power of Machine Learning for Diabetes Prediction', venue: 'International Journal, 2026' },
+    { title: 'Empowering Farmers: AI Solutions for Early Pomegranate Disease Detection', venue: 'International Journal, 2026' },
+    { title: 'A New Dimension in Metaheuristics: Quantum-Inspired Evolutionary Search', venue: 'International Journal, 2026' },
   ],
   presentations: [
+    { title: 'Inflation Forecasting with ML', venue: 'IEEE I-SMAC 2025, Nepal' },
     { title: 'CO2 Impact on Temperature', venue: 'E2A-2025, NIT Silchar' },
-    { title: 'Inflation Forecasting with ML', venue: 'I-SMAC 2025, Nepal' },
   ],
 };
 
 const achievements = [
-  { title: 'Future Founder – Ratan Tata Innovation Hub (RTIH)', detail: '' },
-  { title: 'National Finalist – Smart India Hackathon', detail: '' },
-  { title: 'National Finalist – Codex 3.0 Hackathon', detail: '' },
-  { title: 'Winner – Idea Fusion Innovation Competition', detail: '50+ teams' },
-  { title: 'Top 15 Finalist – IEEE Road Safety Innovation Challenge', detail: '' },
-  { title: 'Multiple IEEE Publications During Undergraduate Studies', detail: '' },
+  { title: 'Best Intern – Belvo Ventures Group', detail: 'Recognized for leadership & full-stack delivery' },
+  { title: 'Future Founder – Ratan Tata Innovation Hub (RTIH)', detail: 'Selected for Moodverse' },
+  { title: '4x Hackathon Winner', detail: 'Noodsync Ideathon 2026, AIGINITE, Pitch Her, and Idea Fusion' },
+  { title: 'Finalist – Codex 3.0 National Hackathon & Smart India Hackathon (Internal)', detail: '' },
+  { title: 'Semi Finalist – Flipkart Grid 8.0', detail: '' },
+  { title: 'Campus Ambassador – E-Cell, IIT Bombay', detail: 'IEEE Student Member' },
 ];
 
 const certifications = [
-  'Artificial Intelligence Fundamentals – IBM',
-  'Cybersecurity Fundamentals – IBM',
-  'Build AI Agents – IBM',
-  'MERN Stack Full Stack Development – SmartBridge',
-  'AI Virtual Internship – AICTE',
+  'Full Stack Development – SmartBridge',
   'Generative AI – GUVI',
+  'AI Fundamentals – IBM SkillsBuild',
+  'Cybersecurity – IBM SkillsBuild',
   'Web Analytics – Accenture',
-  'Quantum Computing – Wiser',
 ];
 
 function AnimatedCard({
@@ -90,7 +91,7 @@ const ResearchSection: React.FC = () => {
   const isEduInView = useInView(eduRef, { once: true, margin: '-80px' });
 
   return (
-    <section id="research" className="relative z-10 py-32 px-6">
+    <section id="research" className="relative z-10 py-20 md:py-24 px-6">
       <div className="max-w-7xl mx-auto">
         {/* Research & Publications */}
         <motion.div
@@ -104,7 +105,7 @@ const ResearchSection: React.FC = () => {
             Research & <span className="text-primary">Publications</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-pretty">
-            Academic contributions spanning healthcare AI, computer vision, IoT forecasting, networking systems, and predictive analytics.
+            12 peer-reviewed publications (6 IEEE conference papers and 6 international journal papers) across Machine Learning, Deep Learning, Computer Vision, NLP, and Time-Series Forecasting.
           </p>
         </motion.div>
 
@@ -213,7 +214,7 @@ const ResearchSection: React.FC = () => {
           {/* Certifications */}
           <AnimatedCard icon={BadgeCheck} title="Certifications" delay={0.1}>
             <div className="space-y-3">
-              {certifications.slice(0, 4).map((cert, i) => (
+              {certifications.map((cert, i) => (
                 <motion.div
                   key={cert}
                   className="flex items-start gap-3 group/item"
@@ -285,9 +286,9 @@ const ResearchSection: React.FC = () => {
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
                 <h3 className="font-heading text-xl font-semibold text-foreground">
-                  B.Tech, Computer Science & Engineering
+                  B.Tech in Computer Science and Engineering
                 </h3>
-                <p className="text-primary font-medium">Ravindra College of Engineering for Women</p>
+                <p className="text-primary font-medium">Ravindra College of Engineering for Women (Autonomous)</p>
                 <p className="text-sm text-muted-foreground mt-1">Kurnool, Andhra Pradesh</p>
               </div>
               <div className="text-right">
@@ -297,7 +298,7 @@ const ResearchSection: React.FC = () => {
                   whileHover={{ scale: 1.05 }}
                 >
                   <GraduationCap size={14} />
-                  CGPA: 8.5/10
+                  CGPA: 8.52/10
                 </motion.div>
               </div>
             </div>

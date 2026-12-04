@@ -91,14 +91,11 @@ const presentationCertificates = [
 ];
 
 const courseCertifications = [
-  { name: 'Artificial Intelligence Fundamentals', issuer: 'IBM', year: '2025' },
-  { name: 'Cybersecurity Fundamentals', issuer: 'IBM', year: '2025' },
-  { name: 'Build AI Agents', issuer: 'IBM', year: '2025' },
-  { name: 'MERN Stack Full Stack Development', issuer: 'SmartBridge', year: '2025' },
-  { name: 'AI Virtual Internship', issuer: 'AICTE', year: '2025' },
+  { name: 'Full Stack Development', issuer: 'SmartBridge', year: '2025' },
   { name: 'Generative AI', issuer: 'GUVI', year: '2025' },
-  { name: 'Digital Skills: Web Analytics', issuer: 'Accenture (FutureLearn)', year: '2024', score: '91%' },
-  { name: 'Quantum Computing', issuer: 'Wiser', year: '2025' },
+  { name: 'AI Fundamentals', issuer: 'IBM SkillsBuild', year: '2025' },
+  { name: 'Cybersecurity', issuer: 'IBM SkillsBuild', year: '2025' },
+  { name: 'Web Analytics', issuer: 'Accenture', year: '2024', score: '91%' },
 ];
 
 function CertificateCard({ cert, index }: { cert: (typeof journalCertificates)[0]; index: number }) {

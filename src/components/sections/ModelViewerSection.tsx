@@ -118,7 +118,7 @@ function ColoredViewerFlower() {
   );
 }
 
-const ModelViewerSection: React.FC = () => {
+const ModelViewerSection: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const [autoRotate, setAutoRotate] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const webglSupported = useWebGLSupport();
@@ -129,9 +129,9 @@ const ModelViewerSection: React.FC = () => {
 
   const showFallback = loadError || webglSupported === false;
 
-  return (
-    <section id="model" className="relative z-10 py-32 px-6">
-      <div className="max-w-5xl mx-auto">
+  const content = (
+    <div className={embedded ? '' : 'max-w-5xl mx-auto'}>
+      {!embedded && (
         <motion.div
           ref={headingRef}
           className="text-center mb-10"
@@ -153,6 +153,7 @@ const ModelViewerSection: React.FC = () => {
             Explore the colored 3D flower model. Drag to rotate, scroll to zoom.
           </p>
         </motion.div>
+      )}
 
         <motion.div
           ref={viewerRef}
@@ -269,6 +270,13 @@ const ModelViewerSection: React.FC = () => {
           </div>
         </motion.div>
       </div>
+  );
+
+  if (embedded) return content;
+
+  return (
+    <section id="model" className="relative z-10 py-20 md:py-24 px-6">
+      {content}
     </section>
   );
 };
